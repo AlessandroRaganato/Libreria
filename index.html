@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2f5d50">
+<title>La libreria di casa</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='5' width='6' height='22' rx='1' fill='%232f5d50'/><rect x='10' y='8' width='5' height='19' rx='1' fill='%237a3b3b'/><rect x='16' y='4' width='6' height='23' rx='1' fill='%232e4a70'/><rect x='23' y='9' width='6' height='18' rx='1' transform='rotate(8 26 18)' fill='%23a97a1f'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/stile.css">
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+
+<header class="testata">
+  <div class="testata-in">
+    <a class="marchio" href="#cerca" aria-label="La libreria di casa, vai alla ricerca">
+      <svg class="marchio-dorsi" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="6" height="22" rx="1"/><rect x="10" y="8" width="5" height="19" rx="1"/><rect x="16" y="4" width="6" height="23" rx="1"/><rect x="23" y="9" width="6" height="18" rx="1" transform="rotate(8 26 18)"/></svg>
+      <span>La libreria di casa</span>
+    </a>
+    <nav class="menu" aria-label="Sezioni">
+      <a href="#cerca" data-nav="cerca">Cerca</a>
+      <a href="#scaffali" data-nav="scaffali">Scaffali</a>
+      <a href="#prestiti" data-nav="prestiti">Prestiti <span class="menu-conta" data-draw="nav_prestiti"></span></a>
+      <a href="#aggiungi" data-nav="aggiungi">Aggiungi</a>
+      <a href="#statistiche" data-nav="statistiche">Statistiche</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenuto" class="lb">
+  <p class="banner" data-banner="config" hidden>Il sito non è ancora collegato al Foglio Google. Segui la guida nel file README e incolla l'indirizzo dello script in <code>js/config.js</code>.</p>
+  <p class="banner" data-banner="rete" hidden>Non riesco a leggere il Foglio Google. Controlla la connessione e ricarica la pagina.</p>
+  <p class="banner banner-quieto" data-banner="demo" hidden>Questa è un'anteprima: puoi provare tutto, ma le modifiche restano solo in questa pagina.</p>
+
+  <!-- ============ CERCA ============ -->
+  <section class="pagina" data-page="cerca" aria-labelledby="t-cerca">
+    <div class="cerca-testa">
+      <h1 id="t-cerca">Quale libro cerchi?</h1>
+      <p class="cerca-sotto" data-draw="sottotitolo"></p>
+      <label class="cerca-campo">
+        <span class="vh">Cerca per titolo o autore</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+        <input id="cerca-input" type="search" placeholder="Titolo o autore, per esempio Calvino" autocomplete="off" spellcheck="false">
+      </label>
+      <p class="conta" data-draw="cerca_conta" aria-live="polite"></p>
+    </div>
+    <ol class="risultati" data-draw="risultati"></ol>
+    <div class="cerca-vuoto" data-draw="suggerimenti"></div>
+  </section>
+
+  <!-- ============ SCAFFALI ============ -->
+  <section class="pagina" data-page="scaffali" aria-labelledby="t-scaffali" hidden>
+    <div class="pagina-testa">
+      <h1 id="t-scaffali">Gli scaffali</h1>
+      <p class="pagina-sotto">Ogni dorso è un libro, colorato secondo l'area e largo in proporzione alle pagine. Gli spazi tratteggiati sono libri in prestito. Tocca un dorso per aprire la scheda.</p>
+    </div>
+    <div class="stanze-scelta" role="tablist" aria-label="Stanza" data-draw="stanze_tab"></div>
+    <div class="legenda-aree" data-draw="legenda_dorsi"></div>
+    <details class="nuovo-scaffale" id="nuovo-scaffale">
+      <summary>Aggiungi una stanza o degli scaffali</summary>
+      <form id="scaf-form" class="modulo" autocomplete="off">
+        <label>Stanza<select class="campo" id="scaf-stanza" data-draw="scaf_stanze"></select></label>
+        <label id="scaf-stanza-nuova-wrap" hidden>Nome della nuova stanza<input class="campo" id="scaf-stanza-nuova" type="text" placeholder="Camera da letto"></label>
+        <label>Libreria<select class="campo" id="scaf-libreria" data-draw="scaf_librerie"></select></label>
+        <label>Quanti scaffali<input class="campo" id="scaf-quanti" type="number" min="1" max="20" value="1" inputmode="numeric"></label>
+        <p class="largo anteprima-scaffali" data-draw="scaf_anteprima" aria-live="polite"></p>
+        <div class="largo azioni"><button class="bottone" type="submit">Crea gli scaffali</button></div>
+        <div class="largo">
+        <p class="lbg-msg" data-msg="scaf" data-kind="ok" hidden>Fatto: gli scaffali nuovi sono pronti per i libri.</p>
+        <p class="lbg-msg" data-msg="scaf" data-kind="demo" hidden>Creati (anteprima: non vengono salvati davvero).</p>
+        <p class="lbg-msg" data-msg="scaf" data-kind="missing" hidden>Scrivi il nome della nuova stanza.</p>
+        <p class="lbg-msg" data-msg="scaf" data-kind="saving" hidden>Salvataggio…</p>
+        <p class="lbg-msg" data-msg="scaf" data-kind="codice" hidden>Per salvare serve il codice di famiglia: inseriscilo in fondo alla pagina.</p>
+        <p class="lbg-msg" data-msg="scaf" data-kind="busy" hidden>Qualcun altro sta salvando proprio ora: riprova tra qualche secondo.</p>
+        <p class="lbg-msg" data-msg="scaf" data-kind="rete" hidden>Collegamento al Foglio Google non riuscito: controlla la connessione e riprova.</p>
+        <p class="lbg-msg" data-msg="scaf" data-kind="err" hidden>Non salvato: riprova.</p>
+        </div>
+      </form>
+    </details>
+    <div class="messaggi-scaffali">
+        <p class="lbg-msg" data-msg="elimina" data-kind="ok" hidden>Scaffale eliminato.</p>
+        <p class="lbg-msg" data-msg="elimina" data-kind="demo" hidden>Eliminato (anteprima: non viene salvato davvero).</p>
+        <p class="lbg-msg" data-msg="elimina" data-kind="non_vuoto" hidden>Lo scaffale non è vuoto: sposta prima i libri altrove.</p>
+        <p class="lbg-msg" data-msg="elimina" data-kind="saving" hidden>Salvataggio…</p>
+        <p class="lbg-msg" data-msg="elimina" data-kind="codice" hidden>Per salvare serve il codice di famiglia: inseriscilo in fondo alla pagina.</p>
+        <p class="lbg-msg" data-msg="elimina" data-kind="busy" hidden>Qualcun altro sta salvando proprio ora: riprova tra qualche secondo.</p>
+        <p class="lbg-msg" data-msg="elimina" data-kind="rete" hidden>Collegamento al Foglio Google non riuscito: controlla la connessione e riprova.</p>
+        <p class="lbg-msg" data-msg="elimina" data-kind="err" hidden>Non salvato: riprova.</p>
+    </div>
+    <div class="libreria-disegno" data-draw="dorsi"></div>
+  </section>
+
+  <!-- ============ PRESTITI ============ -->
+  <section class="pagina" data-page="prestiti" aria-labelledby="t-prestiti" hidden>
+    <div class="pagina-testa">
+      <h1 id="t-prestiti">Libri fuori posto</h1>
+      <p class="pagina-sotto">Chi ha preso cosa e da quando. Quando un libro torna sullo scaffale, segnalo qui.</p>
+    </div>
+    <div class="tabella-avvolta">
+      <table class="tabella">
+        <thead><tr><th>Libro</th><th>Chi l'ha preso</th><th>Da quanto</th><th>Il suo posto</th><th><span class="vh">Azione</span></th></tr></thead>
+        <tbody data-draw="fuori_posto"></tbody>
+      </table>
+    </div>
+    <p class="lbg-msg" data-msg="fuori" data-kind="ok" hidden>Segnato come rimesso a posto.</p>
+    <p class="lbg-msg" data-msg="fuori" data-kind="saving" hidden>Salvataggio…</p>
+    <p class="lbg-msg" data-msg="fuori" data-kind="demo" hidden>Fatto (anteprima: non viene salvato davvero).</p>
+    <p class="lbg-msg" data-msg="fuori" data-kind="codice" hidden>Per salvare serve il codice di famiglia: inseriscilo in fondo alla pagina.</p>
+    <p class="lbg-msg" data-msg="fuori" data-kind="busy" hidden>Qualcun altro sta salvando proprio ora: riprova tra qualche secondo.</p>
+    <p class="lbg-msg" data-msg="fuori" data-kind="rete" hidden>Collegamento al Foglio Google non riuscito: controlla la connessione e riprova.</p>
+    <p class="lbg-msg" data-msg="fuori" data-kind="err" hidden>Non salvato: riprova.</p>
+
+    <div class="due-colonne">
+      <div>
+        <h2>Ultime attività</h2>
+        <ol class="diario" data-draw="attivita"></ol>
+      </div>
+      <div>
+        <h2>Chi legge di più</h2>
+        <p class="nota">Prestiti registrati per persona da quando usate il sito.</p>
+        <div class="bars" data-draw="lettori"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AGGIUNGI ============ -->
+  <section class="pagina" data-page="aggiungi" aria-labelledby="t-aggiungi" hidden>
+    <div class="pagina-testa">
+      <h1 id="t-aggiungi">Aggiungi un libro</h1>
+      <p class="pagina-sotto">Servono solo il titolo e il posto in cui lo metti. Il resto si può completare anche dopo, nel Foglio Google.</p>
+    </div>
+    <form id="lbg-add-form" class="modulo" autocomplete="off">
+      <label class="largo">Titolo<input class="campo" id="lbg-add-titolo" type="text" required></label>
+      <label>Autore<input class="campo" id="lbg-add-autore" type="text"></label>
+      <label>Genere<select class="campo" id="lbg-add-genere">
+        <option>Narrativa</option><option>Poesia</option><option>Teatro</option><option>Classici greci e latini</option><option>Ragazzi e fantasy</option><option>Filosofia</option><option>Religione e spiritualità</option><option>Psicologia e psicanalisi</option><option>Storia, politica e società</option><option>Biografie e memorie</option><option>Viaggi</option><option>Scienze e matematica</option><option>Medicina</option><option>Scolastici e manuali</option><option>Critica letteraria e linguistica</option><option>Arte, musica e spettacolo</option><option>Altro / varie</option>
+      </select></label>
+      <label>Dove lo metti<select class="campo" id="lbg-add-pos" data-draw="pos_add" required></select></label>
+      <label id="lbg-add-nuova-wrap" hidden>Nuova posizione<input class="campo" id="lbg-add-nuova" type="text" placeholder="Camera, Libreria D scaffale 1"></label>
+      <label>Editore<input class="campo" id="lbg-add-editore" type="text"></label>
+      <label>Anno dell'edizione<input class="campo" id="lbg-add-anno" type="number" min="1400" max="2100" inputmode="numeric"></label>
+      <label>Pagine<input class="campo" id="lbg-add-pagine" type="number" min="1" inputmode="numeric"></label>
+      <label>Lingua<select class="campo" id="lbg-add-lingua"><option>Italiano</option><option>Inglese</option><option>Francese</option><option>Spagnolo</option><option>Tedesco</option><option>Altro</option></select></label>
+      <div class="largo azioni"><button class="bottone" type="submit">Aggiungi al catalogo</button></div>
+      <div class="largo">
+        <p class="lbg-msg" data-msg="add" data-kind="ok" hidden>Libro aggiunto al catalogo.</p>
+        <p class="lbg-msg" data-msg="add" data-kind="missing" hidden>Servono almeno il titolo e il posto.</p>
+        <p class="lbg-msg" data-msg="add" data-kind="saving" hidden>Salvataggio…</p>
+        <p class="lbg-msg" data-msg="add" data-kind="demo" hidden>Aggiunto (anteprima: non viene salvato davvero).</p>
+        <p class="lbg-msg" data-msg="add" data-kind="codice" hidden>Per salvare serve il codice di famiglia: inseriscilo in fondo alla pagina.</p>
+        <p class="lbg-msg" data-msg="add" data-kind="busy" hidden>Qualcun altro sta salvando proprio ora: riprova tra qualche secondo.</p>
+        <p class="lbg-msg" data-msg="add" data-kind="rete" hidden>Collegamento al Foglio Google non riuscito: controlla la connessione e riprova.</p>
+        <p class="lbg-msg" data-msg="add" data-kind="err" hidden>Non salvato: riprova.</p>
+      </div>
+    </form>
+    <div class="appena-aggiunti">
+      <h2>Aggiunti di recente</h2>
+      <ol class="diario" data-draw="recenti"></ol>
+    </div>
+  </section>
+
+  <!-- ============ STATISTICHE ============ -->
+  <section class="pagina" data-page="statistiche" aria-labelledby="t-statistiche" hidden>
+    <div class="pagina-testa">
+      <h1 id="t-statistiche">La collezione in numeri</h1>
+      <p class="pagina-sotto" id="sintesi"><span data-draw="k_libri">—</span> libri su <span data-draw="k_scaffali">—</span> scaffali. Il genere più presente è <b data-draw="k_topgen">—</b> (<span data-draw="k_topgenpct">—</span>%), lo scaffale più pieno è <b data-draw="k_topscaf">—</b> e l'autore con più libri è <b data-draw="k_topaut">—</b>.</p>
+    </div>
+
+    <dl class="cifre">
+      <div><dt>Libri</dt><dd data-draw="t_libri">—</dd></div>
+      <div><dt>Autori diversi</dt><dd data-draw="t_autori">—</dd></div>
+      <div><dt>Fuori posto ora</dt><dd data-draw="t_prestiti">—</dd></div>
+      <div><dt>Pagine in tutto</dt><dd data-draw="t_pagine">—</dd></div>
+      <div><dt>Pagine per libro, in media</dt><dd data-draw="t_media">—</dd></div>
+      <div><dt>Anno medio delle edizioni</dt><dd data-draw="t_anno">—</dd></div>
+      <div><dt>In lingua straniera</dt><dd data-draw="t_stranieri">—</dd></div>
+    </dl>
+
+    <nav class="sottomenu" aria-label="Argomenti delle statistiche">
+      <a href="#statistiche/collezione" data-sub="collezione">La collezione</a>
+      <a href="#statistiche/curiosita" data-sub="curiosita">Curiosità</a>
+    </nav>
+
+    <div class="sottopagina" data-subpage="collezione">
+      <div class="griglia">
+        <div class="card" id="c-scaffali"><h2>Libri per scaffale</h2><p class="sub">Colore della stanza.</p><div class="bars" data-draw="per_scaffale"></div></div>
+        <div class="card" id="c-generi"><h2>Libri per genere</h2><p class="sub">Il genere dei libri di partenza è una stima.</p><div class="bars" data-draw="per_genere"></div></div>
+      </div>
+      <div class="card" id="c-matrice"><h2>Che cosa c'è su ogni scaffale</h2><p class="sub">Libri per genere e scaffale: più scuro, più libri.</p><div class="heat-wrap" data-draw="matrice" style="min-height:200px"></div></div>
+      <div class="griglia">
+        <div class="card" id="c-autori"><h2>Autori con più libri</h2><p class="sub">I primi 15.</p><div class="bars" data-draw="top_autori"></div></div>
+        <div class="card" id="c-editori"><h2>Editori più presenti</h2><p class="sub">I primi 12, tra i libri con editore noto.</p><div class="bars" data-draw="top_editori"></div></div>
+        <div class="card" id="c-decenni"><h2>Anno delle edizioni</h2><p class="sub">Anno dell'edizione posseduta, dove noto.</p><div class="bars" data-draw="decenni"></div></div>
+        <div class="card" id="c-pagine"><h2>Quanto sono lunghi</h2><p class="sub">Libri per numero di pagine, dove noto.</p><div class="bars" data-draw="fasce"></div></div>
+        <div class="card" id="c-stanze"><h2>Il carattere di ogni stanza</h2><p class="sub">I tre generi principali in ciascuna stanza.</p><div class="bars" data-draw="stanze"></div></div>
+        <div class="card" id="c-completezza"><h2>Schede da completare</h2><p class="sub">Quota di libri a cui manca almeno uno tra autore, ISBN, editore, anno o pagine.</p><div class="bars" data-draw="incompleti"></div></div>
+      </div>
+    </div>
+
+    <div class="sottopagina" data-subpage="curiosita" hidden>
+      <div class="fx-legend" data-draw="legenda" aria-label="Evidenzia un'area"></div>
+      <dl class="cifre cifre-piccole">
+        <div><dt>Ore per leggerli tutti, a 40 pagine l'ora</dt><dd data-draw="s_ore">—</dd></div>
+        <div><dt>Anni, leggendo un'ora al giorno</dt><dd data-draw="s_anni">—</dd></div>
+        <div><dt>Metri di libri messi in fila</dt><dd data-draw="s_metri">—</dd></div>
+        <div><dt>Indice di Gini degli autori</dt><dd data-draw="s_gini">—</dd></div>
+      </dl>
+      <div class="card" id="c-treemap"><h2>La mappa della casa</h2><p class="sub">Ogni rettangolo è un genere su uno scaffale, grande in proporzione ai libri.</p><div class="fx-host" data-draw="treemap" style="min-height:320px"></div></div>
+      <div class="griglia">
+        <div class="card" id="c-bolle"><h2>La costellazione degli autori</h2><p class="sub">Autori con almeno 3 libri, grandi in proporzione ai libri.</p><div class="fx-host" data-draw="bolle" style="min-height:320px"></div></div>
+        <div class="card" id="c-nuvola"><h2>Ogni libro un punto</h2><p class="sub">Anno dell'edizione e pagine, per i libri in cui sono noti.</p><div class="fx-host" data-draw="nuvola" style="min-height:300px"></div></div>
+        <div class="card" id="c-lorenz"><h2>Pochi autori, tanti libri?</h2><p class="sub">Più la curva si allontana dalla diagonale, più la collezione si concentra su pochi autori.</p><div class="fx-host" data-draw="lorenz"></div>
+          <p class="fx-stat"><span>Il 10% degli autori più presenti copre il <b data-draw="c_top10">—</b>% dei libri.</span> <span>Il <b data-draw="c_singoli">—</b>% degli autori ha un solo libro.</span></p></div>
+        <div class="card" id="c-diversita"><h2>Quanto è vario ogni scaffale</h2><p class="sub">Numero equivalente di generi: 1 vuol dire tutto dello stesso genere.</p><div class="fx-host" data-draw="diversita"></div></div>
+      </div>
+      <div class="card" id="c-crescita"><h2>Come è cresciuto il catalogo</h2><p class="sub">Libri inseriti nel tempo.</p><div class="fx-host" data-draw="crescita" style="min-height:230px"></div></div>
+      <details class="note"><summary>Come sono calcolate le curiosità</summary>
+        <p>Le pagine mancanti valgono quanto la media; si leggono 40 pagine l'ora per un'ora al giorno; una pagina è spessa 0,05 mm e ogni libro ha 3 mm di copertina. L'indice di Gini e la curva escludono i libri senza autore e gli "Autori vari". La varietà di uno scaffale è l'esponenziale dell'entropia di Shannon dei generi.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<!-- ============ SCHEDA DEL LIBRO ============ -->
+<div class="velo" id="velo" hidden></div>
+<aside class="scheda" id="scheda" role="dialog" aria-modal="true" aria-labelledby="scheda-titolo" hidden>
+  <button class="scheda-chiudi" id="scheda-chiudi" type="button" aria-label="Chiudi la scheda">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <div class="scheda-dorso" data-draw="scheda_dorso" aria-hidden="true"></div>
+  <div data-draw="scheda_info"></div>
+
+  <div class="scheda-azione" id="az-presta">
+    <h3>Lo prendi tu?</h3>
+    <div class="riga">
+      <label class="vh" for="lbg-persona">Il tuo nome</label>
+      <input class="campo" id="lbg-persona" type="text" placeholder="Il tuo nome" autocomplete="given-name">
+      <button class="bottone" id="lbg-presta" type="button">Lo prendo io</button>
+    </div>
+  </div>
+  <div class="scheda-azione" id="az-rimetti" hidden>
+    <h3>È tornato?</h3>
+    <button class="bottone" id="lbg-restituisci" type="button">L'ho rimesso a posto</button>
+  </div>
+  <div class="scheda-azione">
+    <h3>Cambia posto</h3>
+    <div class="riga">
+      <label class="vh" for="lbg-move-pos">Nuova posizione</label>
+      <select class="campo" id="lbg-move-pos" data-draw="pos_move"></select>
+      <button class="bottone bottone-secondario" id="lbg-sposta" type="button">Sposta</button>
+    </div>
+    <input class="campo" id="lbg-move-nuova" type="text" placeholder="Camera, Libreria D scaffale 1" aria-label="Nuova posizione scritta a mano" hidden>
+  </div>
+  <div class="scheda-messaggi">
+    <p class="lbg-msg" data-msg="sel" data-kind="ok" hidden>Fatto, salvato.</p>
+    <p class="lbg-msg" data-msg="sel" data-kind="missing" hidden>Scrivi il tuo nome.</p>
+    <p class="lbg-msg" data-msg="sel" data-kind="missingpos" hidden>Scegli o scrivi la nuova posizione.</p>
+    <p class="lbg-msg" data-msg="sel" data-kind="same" hidden>Il libro è già lì.</p>
+    <p class="lbg-msg" data-msg="sel" data-kind="gia" hidden>Risulta già preso da qualcuno: la scheda è stata aggiornata.</p>
+    <p class="lbg-msg" data-msg="sel" data-kind="saving" hidden>Salvataggio…</p>
+    <p class="lbg-msg" data-msg="sel" data-kind="demo" hidden>Fatto (anteprima: non viene salvato davvero).</p>
+    <p class="lbg-msg" data-msg="sel" data-kind="codice" hidden>Per salvare serve il codice di famiglia: inseriscilo qui sotto.</p>
+    <p class="lbg-msg" data-msg="sel" data-kind="busy" hidden>Qualcun altro sta salvando proprio ora: riprova tra qualche secondo.</p>
+    <p class="lbg-msg" data-msg="sel" data-kind="rete" hidden>Collegamento al Foglio Google non riuscito: controlla la connessione e riprova.</p>
+    <p class="lbg-msg" data-msg="sel" data-kind="err" hidden>Non salvato: riprova.</p>
+  </div>
+  <div class="scheda-codice" data-codice-mancante hidden>
+    <label>Codice di famiglia<input class="campo" data-codice type="password" autocomplete="current-password"></label>
+  </div>
+</aside>
+
+<footer class="piede">
+  <div class="piede-in">
+    <label class="piede-codice">Codice di famiglia
+      <input class="campo" data-codice type="password" autocomplete="current-password" placeholder="serve per salvare">
+    </label>
+    <span class="piede-info"><span data-draw="agg_info"></span> <button class="link" id="lbg-aggiorna" type="button">Aggiorna i dati</button></span>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/d3.min.js"></script>
+<script src="js/dash.js"></script>
+<script src="js/grafici.js"></script>
+<script src="js/gestione.js"></script>
+<script src="js/scaffali.js"></script>
+<script src="js/approfondimenti.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
